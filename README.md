@@ -1,13 +1,16 @@
 # sturgeon-sim2real
 
+**Proof of concept.** Two simulated 5-second clips with detailed ground truth, not a training dataset. Turning it
+into one needs many more clips with more varied ROV motion and fish behaviour; see [what is not yet passed](#results-of-the-first-experiment).
+
 Synthetic underwater observation data for the **Atlantic sturgeon** (*Acipenser oxyrinchus oxyrinchus*) in
 Massachusetts coastal waters. A physics simulator (NVIDIA Isaac Sim with the OceanSim underwater image-formation
 model) generates footage from a simulated **BlueROV2** together with physically meaningful ground truth. **NVIDIA
 Cosmos3** then acts as a photorealism layer, and a four-layer validation framework measures whether the enhanced
 footage keeps the simulator's annotations intact.
 
-This is a proof of concept: two 5-second clips, one in Boston Harbor conditions and one in Massachusetts Bay
-conditions, run end to end on rented GPUs for a few dollars.
+The two clips, one in Boston Harbor conditions and one in Massachusetts Bay conditions, ran end to end on rented
+GPUs for a few dollars.
 
 > The simulator is the authoritative source of physical ground truth. Cosmos only changes appearance; every
 > annotation comes from the simulator, and layer 3 of the validation measures how much Cosmos disturbs it.
