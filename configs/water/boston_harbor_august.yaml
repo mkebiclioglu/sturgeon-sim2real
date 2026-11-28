@@ -1,0 +1,20 @@
+# Boston Harbor approaches, late summer. Sources in docs/PARAMETERS.md.
+name: Boston Harbor (outer harbor approaches), August
+location: {value: [42.33, -70.95], kind: configured, source: "Outer harbor / President Roads approaches"}
+seabed_depth_m: {value: 12.0, kind: configured, range: [5, 28], source: "Outer harbor max depth ~28 m (USGS OFR 2006-1008); sturgeon 94.8% of captures < 20 m (Dunton et al. 2010)"}
+temperature_c: {value: 18.5, kind: estimated, source: "NDBC 44013 August surface mean 19.9 C (2019-24); NERACOOS A01 50 m 7.7 C; harbor is tidally mixed, near-bottom value at 12 m assumed slightly below surface"}
+salinity_psu: {value: 30.6, kind: measured, source: "Boston Harbor long-term mean 30.6 PSU (Taylor 2018, MWRA report 2018-06)"}
+kd_par_per_m: {value: 0.52, kind: measured, uncertainty: 0.12, source: "Boston Harbor Kd(PAR) 0.52 +/- 0.12 (Taylor 2006, MWRA 2006-16)"}
+secchi_m: {value: 2.65, kind: measured, uncertainty: 0.60, source: "Boston Harbor Secchi 2.65 +/- 0.60 m (Taylor 2006, MWRA 2006-16)"}
+tss_mg_l: {value: 3.6, kind: measured, source: "MWRA 2006-16"}
+chlorophyll_ug_l: {value: 5.4, kind: measured, source: "Summer mean 2013 (MWRA)"}
+cdom_a440_per_m: {value: 0.30, kind: not_found, source: "No CDOM absorption for Boston Harbor located; typical coastal value assumed"}
+current_m_s: {value: [0.12, 0.04, 0.0], kind: configured, source: "Weak tidal current; disturbance for station keeping (no site measurement used)"}
+seabed:
+  composition: {value: {sand: 0.55, gravel: 0.25, mud: 0.10, cobble_boulder: 0.10}, kind: configured, source: "Harbor approaches: low-relief sand with gravel, cobble and boulder highs (Ackerman et al. 2006, USGS OFR 2006-1008); fractions not published"}
+  ripple_wavelength_m: {value: 0.12, kind: configured, source: "Small wave ripples (no site measurement); large sand waves ~10 m long, <1 m high (USGS) exceed the 30 m scene"}
+  ripple_height_m: {value: 0.015, kind: configured, source: "as above"}
+surface_irradiance:
+  month: 8
+  shortwave_kwh_m2_day: {value: 5.6, kind: estimated, source: "NASA POWER CERES climatology at 42.35N, -70.9 (Jul 6.03, interpolated for Aug)"}
+  sun_elevation_deg: {value: 55.0, kind: estimated, source: "Mid-morning sun in August at 42.3N (solar geometry)"}

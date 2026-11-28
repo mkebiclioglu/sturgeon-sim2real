@@ -1,0 +1,15 @@
+# Proposed engineering targets (not established scientific standards), from the project brief.
+annotation_fidelity:
+  segmentation_iou_min: 0.90          # SAM2(enhanced) vs simulator mask, mean over frames with a visible fish
+  animals_added_or_removed_max: 0     # Grounding DINO counts, enhanced vs original
+  body_proportion_deviation_max: 0.05 # mask length/depth ratio vs ground truth
+  temporal_ok_frames_min: 0.98        # frames without a major anomaly
+  telemetry_missing_max: 0.0
+  timestamp_sync_max_frames: 1
+biological:
+  expert_score_min: 4.0               # 1-5 scale, independent expert (pending)
+visual_realism:
+  test: "blind human A/B, enhanced vs simulator; one-sided binomial p < 0.05 (pending)"
+anomaly_rules:                        # what counts as a 'major anomaly' in a frame
+  iou_drop_below: 0.5
+  flicker_zscore_above: 4.0

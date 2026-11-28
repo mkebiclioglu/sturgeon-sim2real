@@ -1,0 +1,22 @@
+# credentials and local state (RunPod key lives outside the repo; pod tokens and IDs are kept here)
+.env
+*.key
+*api_key*
+.runs/
+# generated data, model weights, caches
+outputs/
+*.mp4
+*.npz
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.usd
+*.usda
+*.usdc
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store

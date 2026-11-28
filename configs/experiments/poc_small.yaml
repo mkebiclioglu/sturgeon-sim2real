@@ -1,0 +1,44 @@
+# Small end-to-end proof of concept: two 5 s clips, one per water preset.
+name: poc_small
+seed: 2026
+species: ../species/atlantic_sturgeon.yaml
+device: ../device/bluerov2_heavy.yaml
+render:
+  width: 1280
+  height: 720
+  fps: 24
+  frames: 121            # 5.0 s; Cosmos3 needs 4k+1 frames
+  physics_hz: 240
+  rt_subframes: 6
+  warmup_frames: 20
+  white_level: 0.55      # exposure: daylight-lit white plate at the seabed maps to this linear value (configured)
+  sensor_noise_std: 0.004
+  lamps_on: true
+  seabed_size_m: 24
+  seabed_res_m: 0.06
+controller: {kp_pos: 60.0, kd_pos: 40.0, kp_yaw: 8.0, kd_yaw: 4.0}
+cosmos:
+  model: nvidia/Cosmos3-Nano
+  width: 832
+  height: 480
+  resolution: "480"
+  controls: [depth, seg, edge]
+  variants:                 # each variant is one Cosmos run per clip; validation reports them side by side
+    - {name: dse, controls: [depth, seg, edge]}
+    - {name: dseb, controls: [depth, seg, edge, blur]}   # + blur of the physically rendered footage (keeps haze/colour)
+  steps: 35
+  guidance: 3.0
+  control_guidance: 1.5
+  seed: 2026
+  visibility_gate: 0.01
+clips:
+  - name: boston_harbor_aug
+    water: ../water/boston_harbor_august.yaml
+    rov_altitude_m: 0.7
+    fish_pass_distance_m: 0.9     # well inside the 1.7 m derived black-target visibility (contrast ~8% at 0.9 m)
+    turn_sign: 1
+  - name: mass_bay_oct
+    water: ../water/mass_bay_october.yaml
+    rov_altitude_m: 1.0
+    fish_pass_distance_m: 2.0
+    turn_sign: -1

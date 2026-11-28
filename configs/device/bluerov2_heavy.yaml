@@ -1,0 +1,74 @@
+# BlueROV2 (Heavy configuration) observation platform.
+name: BlueROV2 Heavy (Blue Robotics)
+dimensions_m:
+  value: [0.457, 0.575, 0.254]
+  kind: measured
+  source: "Standard frame 457 x 338 x 254 mm (https://bluerobotics.com/store/rov/bluerov2/); Heavy kit widens the frame to ~575 mm (Blue Robotics heavy retrofit page)"
+mass_kg:
+  value: 13.5
+  kind: measured
+  source: "von Benzon et al. 2022, J. Mar. Sci. Eng. 10:1898, Table A1 (experimental, heavy configuration incl. ballast)"
+inertia_kg_m2:
+  value: [0.26, 0.23, 0.37]
+  kind: measured
+  source: "von Benzon et al. 2022 Table A1 (CAD)"
+added_mass:
+  value: {surge_kg: 6.36, sway_kg: 7.12, heave_kg: 18.68, yaw_kg_m2: 0.222}
+  kind: estimated
+  source: "von Benzon et al. 2022 Table A1 (strip-theory estimates)"
+damping_linear:
+  value: {surge: 13.7, sway: 0.0, heave: 33.0, yaw: 0.0}
+  kind: measured
+  source: "von Benzon et al. 2022 Table A1 (pool experiments), units N s/m and N m s"
+damping_quadratic:
+  value: {surge: 141.0, sway: 217.0, heave: 190.0, yaw: 1.5}
+  kind: measured
+  source: "von Benzon et al. 2022 Table A1, units N s^2/m^2 and N m s^2"
+max_thrust:
+  value: {surge_n: 85.0, sway_n: 85.0, heave_n: 120.0, yaw_nm: 22.0}
+  kind: measured
+  source: "von Benzon et al. 2022 Table 4"
+max_speed_m_s:
+  value: 0.72
+  kind: measured
+  source: "von Benzon et al. 2022 Table 4 (surge). Blue Robotics quotes 1 m/s (docs) and 1.5 m/s (store page) for the standard frame; these conflict"
+displaced_volume_m3:
+  value: 0.0134
+  kind: measured
+  source: "von Benzon et al. 2022 Table A1 (experimental); buoyancy = rho_seawater * g * V, so the vehicle is slightly positive in seawater and the vertical thrusters hold depth"
+autopilot_fluid_density_kg_m3:
+  value: 1025
+  kind: configured
+  source: "ArduSub/BlueOS fluid-density setting for salt water; the depth readout uses this constant, not the true in-situ density"
+buoyancy:
+  value: neutral
+  kind: configured
+  source: "ROVs are trimmed close to neutral; von Benzon et al. 2022 measure buoyancy 0.0134 m^3 * rho vs m = 13.5 kg (slightly positive in fresh water)"
+camera:
+  sensor: {value: "Sony IMX322/323, 1/2.9 inch, 2.8 um pixels", kind: measured, source: "https://bluerobotics.com/store/sensors-cameras/cameras/cam-usb-low-light-r1/"}
+  focal_length_mm: {value: 2.97, kind: measured, source: "Low-Light HD USB camera page"}
+  horizontal_fov_deg:
+    value: 80.0
+    kind: configured
+    source: "Camera page: 80 deg H x 64 deg V (medium not stated); BlueROV2 page: 110 deg H underwater. Conflict; 80 deg used"
+  max_resolution: {value: [1920, 1080], kind: measured, source: "Low-Light HD USB camera page (1080p30)"}
+  fps: {value: 24, kind: configured, source: "Camera supports up to 30 fps; 24 fps matches a Cosmos3-supported frame rate"}
+  mount_offset_m: {value: [0.20, 0.0, 0.03], kind: estimated, source: "Camera sits behind the front dome of the main tube"}
+  tilt_deg: {value: -15.0, kind: configured, source: "Camera tilt range +/-90 deg (camera page)"}
+lights:
+  count: {value: 4, kind: configured, source: "2 or 4 Lumen lights"}
+  lumens_each: {value: 1500, kind: measured, source: "https://docs.bluerobotics.com/lumen/"}
+  beam_angle_deg: {value: 135, kind: measured, source: "Lumen docs (in water)"}
+  color_temperature_k: {value: 5700, kind: measured, source: "Lumen store page (docs say 6200 K)"}
+sensors:
+  pressure:
+    model: {value: "Bar30 (MS5837-30BA)", kind: measured, source: "https://bluerobotics.com/store/sensors-cameras/sensors/bar30-sensor-r1/"}
+    resolution_mbar: {value: 0.2, kind: measured, source: "Bar30 page"}
+    noise_std_mbar: {value: 0.2, kind: estimated, source: "Set equal to the resolution; the +/-200 mbar absolute accuracy is modelled as a fixed per-run offset"}
+    accuracy_mbar: {value: 200.0, kind: measured, source: "Bar30 page"}
+    temperature_accuracy_c: {value: 4.0, kind: measured, source: "Bar30 page"}
+  imu:
+    model: {value: "ICM-20602 (Navigator)", kind: measured, source: "https://bluerobotics.com/store/comm-control-power/control/navigator/"}
+    gyro_noise_dps_per_rthz: {value: 0.004, kind: estimated, source: "TDK ICM-20602 datasheet typical rate noise spectral density (value not re-verified here)"}
+    accel_noise_ug_per_rthz: {value: 100.0, kind: estimated, source: "TDK ICM-20602 datasheet typical (value not re-verified here)"}
+    rate_hz: {value: 240, kind: configured, source: "Sampled at the physics rate; ArduSub rates not documented by Blue Robotics"}

@@ -1,0 +1,17 @@
+name: Massachusetts Bay (western bay, ~30 m), October
+location: {value: [42.38, -70.75], kind: configured, source: "Western Massachusetts Bay"}
+seabed_depth_m: {value: 30.0, kind: configured, range: [30, 80], source: "Mass Bay sturgeon detections 30-80 m (Wippelhauser et al. 2017 via Altenritter et al. 2017)"}
+temperature_c: {value: 10.4, kind: measured, source: "NERACOOS buoy A01 50 m October mean 10.4 C (A01 1 m: 14.5 C); value at 50 m used as bottom-water proxy"}
+salinity_psu: {value: 32.0, kind: measured, source: "NERACOOS A01 50 m monthly means 32.0-32.6 PSU"}
+kd_par_per_m: {value: 0.16, kind: estimated, source: "MWRA Bays hydrodynamic/water-quality model uses 0.16 offshore (MWRA 2008-12); no measured Mass Bay Kd located"}
+secchi_m: {value: null, kind: not_found, source: "Not published in recent MWRA reports; derived from Kd with Kd*zSD = 1.44 (Holmes 1970)"}
+cdom_a440_per_m: {value: 0.10, kind: not_found, source: "Typical shelf value assumed"}
+current_m_s: {value: [0.08, -0.05, 0.0], kind: configured, source: "Weak current (no site measurement used)"}
+seabed:
+  composition: {value: {sand: 0.45, gravel: 0.40, mud: 0.0, cobble_boulder: 0.15}, kind: configured, source: "Shallower than ~45 m the bottom is reworked coarse sand and gravel (Butman et al. 2004, USGS I-2734); fractions not published"}
+  ripple_wavelength_m: {value: 0.10, kind: configured, source: "No site measurement"}
+  ripple_height_m: {value: 0.01, kind: configured, source: "No site measurement"}
+surface_irradiance:
+  month: 10
+  shortwave_kwh_m2_day: {value: 2.84, kind: estimated, source: "NASA POWER CERES climatology, October"}
+  sun_elevation_deg: {value: 35.0, kind: estimated, source: "Late-morning sun in October at 42.3N"}
